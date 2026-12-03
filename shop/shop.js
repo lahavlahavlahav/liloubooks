@@ -347,6 +347,7 @@
       fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
+          if (window.lilouTrack && res.ok && res.j && res.j.orderId) window.lilouTrack('shop_order', { value: Number(res.j.total || totals(cat, cart, method()).total) || 0, currency: 'ILS' });
           if (res.j && res.j.paymentUrl) {
             try { sessionStorage.setItem('lb_pending_order', res.j.orderId || ''); } catch (e2) {}
             location.href = res.j.paymentUrl; return;
